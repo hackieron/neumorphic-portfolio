@@ -876,3 +876,108 @@ main {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   Sound switch (Bencho liquid toggle), mapped to the clay theme
+========================================================= */
+
+.sound-switch {
+  --board: var(--clay);
+  --card: var(--clay);
+  --fill-slab: var(--clay-hi);
+  --fill-on: var(--teal);
+  --fill-on-rgb: 15, 127, 108;
+  --pane-edge: rgba(116, 141, 132, 0.35);
+  flex: none;
+  margin-left: 6px;
+  zoom: 0.52;
+}
+
+.sound-switch .liq-well {
+  width: auto;
+  height: auto;
+}
+
+.sound-switch .liq-sw {
+  box-shadow: var(--press);
+}
+
+/* =========================================================
+   Contact form states (Transitions.dev shake + success check)
+========================================================= */
+
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+
+.form-field label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.field.t-input {
+  border: 2px solid transparent;
+}
+
+.field.t-input.is-error {
+  border-color: #c2412d;
+}
+
+.field-error {
+  margin: -2px 0 0;
+  color: #a8331f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-actions .btn {
+  min-width: 190px;
+  overflow: hidden;
+}
+
+.success-check {
+  color: var(--teal);
+}
+
+/* =========================================================
+   3D project cards (Aceternity UI)
+========================================================= */
+
+.project {
+  transition: box-shadow 0.3s ease;
+}
+
+.project h3,
+.project .tags {
+  margin: 0;
+}
+
+.project .project-desc {
+  flex: 1;
+}
+
+.project .tags {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 420px) {
+  .nav {
+    gap: 2px;
+    padding: 6px 8px;
+  }
+
+  .nav-brand {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+  }
+}

@@ -21,6 +21,12 @@ npm run dev
 - `src/components/Workshop.jsx` makes the robots walk around the hero tray. Each robot keeps to its own lane so they don't bunch up. With "reduce motion" turned on, the robots stand still.
 - The contact form opens the visitor's email app with the message filled in, so it needs no backend or secrets.
 
+## Third-party UI pieces
+
+- **[Aceternity UI](https://ui.aceternity.com)**: the 3D Card Effect (project cards tilt toward the pointer) and the Text Generate Effect (the hero intro fades in word by word). Both are adapted into plain JSX in `src/components/ui/`. Tailwind is installed only for the utility classes these components use, without its CSS reset (`src/tailwind.css`).
+- **[Bencho](https://bencho.dev)** (MIT, © Lorenzo Cabra): the interface sounds in `src/vendor/bencho/sounds.ts`, played through `src/lib/sound.js`, and the Liquid toggle that switches them on and off. Sounds only play after a visitor's own click, and the on/off choice is remembered.
+- **[Transitions.dev](https://transitions.dev)** (© Jakub Antalik, Transitions.dev licence): the text swap on the contact button, the shake on empty fields and the success checkmark, in `src/transitions.css`.
+
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages. `vite.config.js` sets `base: "/neumorphic-portfolio/"` to match the Pages URL.

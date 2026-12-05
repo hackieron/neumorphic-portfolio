@@ -1,0 +1,6 @@
+/* Tailwind is here only for the utility classes the Aceternity UI
+   components use. Its preflight reset is left out on purpose so it
+   can't change the site's own neumorphic styles. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

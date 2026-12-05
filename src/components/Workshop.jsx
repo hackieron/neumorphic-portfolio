@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, AnimatePresence, useMotionValue, useReducedMotion } from "framer-motion";
 import Robot from "./Robot";
+import { sfx } from "../lib/sound";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -61,6 +62,7 @@ function Walker({ bot, index, count, trayWidth, reduceMotion }) {
   }, [talking]);
 
   const greet = () => {
+    sfx("perk", { pitch: [1, 0.84, 1.18][index % 3] });
     setWalking(false);
     setTalking(true);
     setJumps((n) => n + 1);
