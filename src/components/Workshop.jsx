@@ -12,10 +12,10 @@ function Walker({ bot, index, count, trayWidth, reduceMotion }) {
   const robotWidth = trayWidth < 440 ? 78 : 120;
   const range = Math.max(0, trayWidth - robotWidth);
   const home = (range * (index + 0.5)) / count;
-  // Each robot patrols its own lane (with some overlap) so they don't bunch up.
+  // Each robot patrols its own lane so they never overlap.
   const lane = range / count;
-  const laneMin = Math.max(0, lane * index - lane * 0.2);
-  const laneMax = Math.min(range, lane * (index + 1) + lane * 0.2);
+  const laneMin = lane * index;
+  const laneMax = lane * (index + 1);
   const x = useMotionValue(home);
 
   // Keep the robot inside the tray when it resizes.
