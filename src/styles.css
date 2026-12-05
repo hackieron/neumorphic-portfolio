@@ -1,0 +1,892 @@
+/* =========================================================
+   Tokens
+   One clay surface; depth comes only from paired light and
+   dark shadows. Raised = can be read or pressed, inset = holds
+   something (fields, the robot tray, status readouts).
+========================================================= */
+
+:root {
+  --clay: #dce6e2;
+  --clay-hi: #f4f9f7;
+  --shade: rgba(116, 141, 132, 0.55);
+  --light: rgba(255, 255, 255, 0.9);
+
+  --ink: #22312d;
+  --ink-soft: #4f625c;
+  --teal: #0f7f6c;
+  --teal-glow: #2ed3b7;
+  --amber: #f2a93b;
+
+  --r-panel: 28px;
+  --r-card: 22px;
+  --r-chip: 12px;
+
+  --raise: 9px 9px 20px var(--shade), -9px -9px 20px var(--light);
+  --raise-sm: 4px 4px 9px var(--shade), -4px -4px 9px var(--light);
+  --press: inset 6px 6px 12px var(--shade), inset -6px -6px 12px var(--light);
+  --press-sm: inset 3px 3px 6px var(--shade), inset -3px -3px 6px var(--light);
+
+  --display: "Fredoka", "Nunito Sans", system-ui, sans-serif;
+  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--clay);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.raised {
+  background: var(--clay);
+  box-shadow: var(--raise);
+}
+
+.raised-sm {
+  background: var(--clay);
+  box-shadow: var(--raise-sm);
+}
+
+.inset {
+  background: var(--clay);
+  box-shadow: var(--press);
+}
+
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* =========================================================
+   Header
+========================================================= */
+
+.site-header {
+  position: sticky;
+  top: 16px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 16px 16px 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 6px;
+  border-radius: 999px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-brand {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: var(--press-sm);
+}
+
+.nav-brand .robot {
+  margin-top: -4px;
+}
+
+.nav-link {
+  flex: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: box-shadow 0.25s, color 0.25s;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+.nav-link.is-active {
+  color: var(--teal);
+  box-shadow: var(--press-sm);
+}
+
+/* =========================================================
+   Buttons
+   Pressing a button pushes it into the surface.
+========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--clay);
+  box-shadow: var(--raise-sm);
+  color: var(--ink);
+  font: 700 16px/1 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.btn:hover {
+  box-shadow: 6px 6px 13px var(--shade), -6px -6px 13px var(--light);
+}
+
+.btn:active {
+  box-shadow: var(--press-sm);
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: var(--raise-sm), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn--primary:active {
+  box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.3), inset -2px -2px 5px rgba(255, 255, 255, 0.15);
+}
+
+.btn--small {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+/* =========================================================
+   Status lights
+========================================================= */
+
+.led {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #9fb3ab;
+}
+
+.led--on {
+  background: var(--teal-glow);
+  box-shadow: 0 0 8px var(--teal-glow), 0 0 2px #fff inset;
+}
+
+.led--amber {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+/* =========================================================
+   Hero
+========================================================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 56px;
+  min-height: min(760px, calc(100vh - 90px));
+  padding: 40px 0 64px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 6.4vw, 84px);
+  line-height: 0.98;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 var(--clay-hi), -1px -1px 0 rgba(116, 141, 132, 0.25);
+}
+
+.hero-role {
+  margin: 18px 0 0;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.hero-intro {
+  max-width: 34em;
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 34px;
+}
+
+/* =========================================================
+   Workshop (robot tray)
+========================================================= */
+
+.workshop {
+  margin: 0;
+}
+
+.workshop-tray {
+  position: relative;
+  height: 360px;
+  border-radius: 36px;
+  padding: 0 24px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
+    var(--clay);
+}
+
+.workshop-floor {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 52px;
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: var(--press-sm);
+}
+
+.walker {
+  position: absolute;
+  left: 24px;
+  bottom: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.robot-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 24px;
+}
+
+.robot-flip {
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.walker-tag {
+  position: absolute;
+  top: calc(100% + 16px);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.speech {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: 210px;
+  margin: 0 0 0 -105px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--clay-hi);
+  box-shadow: var(--raise-sm);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  text-align: center;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: var(--clay-hi);
+  transform: rotate(45deg);
+  border-radius: 3px;
+}
+
+.workshop figcaption {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* =========================================================
+   Robot character
+========================================================= */
+
+.robot {
+  display: block;
+  overflow: visible;
+}
+
+.robot-eye {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 3px var(--accent));
+}
+
+.robot-chest {
+  fill: var(--accent);
+  opacity: 0.85;
+}
+
+.robot-bulb {
+  fill: var(--amber);
+}
+
+.robot-shadow {
+  fill: rgba(116, 141, 132, 0.35);
+}
+
+.robot-eyes,
+.robot-arm,
+.robot-leg,
+.robot-body-group,
+.robot-bulb {
+  transform-box: fill-box;
+}
+
+.robot-eyes {
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+
+.robot-bulb {
+  transform-origin: center;
+  animation: bulb 2.4s ease-in-out infinite;
+}
+
+.robot-arm {
+  transform-origin: 50% 8%;
+}
+
+.robot-leg {
+  transform-origin: 50% 0;
+}
+
+.robot--walking .robot-body-group {
+  animation: bob 0.5s ease-in-out infinite;
+}
+
+.robot--walking .robot-leg--left {
+  animation: step 0.5s ease-in-out infinite;
+}
+
+.robot--walking .robot-leg--right {
+  animation: step 0.5s ease-in-out infinite reverse;
+}
+
+.robot--walking .robot-arm--left {
+  animation: swing 0.5s ease-in-out infinite;
+}
+
+.robot--walking .robot-arm--right {
+  animation: swing 0.5s ease-in-out infinite reverse;
+}
+
+.robot--waving .robot-arm--right {
+  animation: wave 0.45s ease-in-out infinite alternate;
+}
+
+.robot--waving .robot-bulb {
+  animation-duration: 0.6s;
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes bulb {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes step {
+  0%, 100% { transform: translateY(0) rotate(-14deg); }
+  50% { transform: translateY(-3px) rotate(14deg); }
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+@keyframes wave {
+  from { transform: rotate(-175deg); }
+  to { transform: rotate(-135deg); }
+}
+
+/* =========================================================
+   Sections
+========================================================= */
+
+.section {
+  padding: 72px 0;
+}
+
+.section > h2,
+.contact h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  margin-bottom: 36px;
+}
+
+/* Skills */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.skill-panel {
+  padding: 26px;
+  border-radius: var(--r-panel);
+}
+
+.skill-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.skill-avatar {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+}
+
+.skill-head h3 {
+  font-size: 24px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  padding: 9px 15px;
+  border-radius: var(--r-chip);
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 3px solid var(--accent);
+}
+
+/* Work timeline */
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 32px;
+  padding-left: 44px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  bottom: 12px;
+  width: 8px;
+  border-radius: 999px;
+  box-shadow: var(--press-sm);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -44px;
+  top: 30px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.timeline-dot::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--teal-glow);
+  box-shadow: 0 0 6px var(--teal-glow);
+}
+
+.job {
+  padding: 28px 30px;
+  border-radius: var(--r-card);
+}
+
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.job-head h3 {
+  font-size: 24px;
+}
+
+.job-company {
+  margin: 4px 0 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.job-dates {
+  flex: none;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.job-points {
+  margin: 18px 0 20px;
+  display: grid;
+  gap: 8px;
+  max-width: 62em;
+}
+
+.job-points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--ink-soft);
+}
+
+.job-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fb3ab;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: var(--press-sm);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Projects */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border-radius: var(--r-card);
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.project h3 {
+  font-size: 26px;
+}
+
+.project-desc {
+  flex: 1;
+  margin: 10px 0 18px;
+  color: var(--ink-soft);
+}
+
+.project .tags {
+  margin-bottom: 24px;
+}
+
+/* Contact */
+
+.contact {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  padding: 44px;
+  border-radius: 36px;
+}
+
+.contact-bot {
+  margin: -96px 0 8px -8px;
+}
+
+.contact h2 {
+  margin-bottom: 14px;
+}
+
+.contact-info p {
+  margin: 0 0 24px;
+  color: var(--ink-soft);
+}
+
+.contact-links {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-links a {
+  font-weight: 700;
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.field {
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink);
+  font: 400 16px/1.5 var(--body);
+  resize: vertical;
+}
+
+.field:focus {
+  outline: none;
+  box-shadow: var(--press), 0 0 0 3px var(--teal);
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
+.form-note {
+  margin: -6px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.footer {
+  padding: 40px 28px 56px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* =========================================================
+   Responsive
+========================================================= */
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 40px;
+    padding-top: 40px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 680px) {
+  main {
+    padding: 0 18px;
+  }
+
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workshop-tray {
+    height: 260px;
+    padding: 0 12px;
+  }
+
+  .workshop-floor {
+    left: 12px;
+    right: 12px;
+  }
+
+  .walker {
+    left: 12px;
+  }
+
+  .speech {
+    width: 180px;
+    margin-left: -90px;
+  }
+
+  .walker-tag {
+    display: none;
+  }
+
+  .workshop-floor {
+    bottom: 34px;
+  }
+
+  .walker {
+    bottom: 36px;
+  }
+
+  .job,
+  .project,
+  .skill-panel {
+    padding: 22px;
+  }
+
+  .job-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timeline {
+    padding-left: 34px;
+  }
+
+  .timeline::before {
+    left: 6px;
+  }
+
+  .timeline-dot {
+    left: -34px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .timeline-dot::after {
+    inset: 6px;
+  }
+
+  .contact {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
