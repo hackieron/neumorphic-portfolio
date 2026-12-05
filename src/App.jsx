@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Workshop from "./components/Workshop";
 import Robot from "./components/Robot";
+import CatPlay from "./components/CatPlay";
 import { CardBody, CardContainer, CardItem } from "./components/ui/3d-card";
 import { TextGenerateEffect } from "./components/ui/text-generate-effect";
 import { Toggle } from "./vendor/bencho/Toggle";
@@ -380,6 +381,7 @@ function App() {
         <Projects />
         <Contact />
       </main>
+      <CatPlay />
       <footer className="footer">
         <p>© {new Date().getFullYear()} {profile.name}</p>
       </footer>
