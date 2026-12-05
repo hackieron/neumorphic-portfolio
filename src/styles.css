@@ -327,16 +327,6 @@ main {
   transition: transform 0.25s ease;
 }
 
-.walker-tag {
-  position: absolute;
-  top: calc(100% + 16px);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-soft);
-  white-space: nowrap;
-  opacity: 0.8;
-}
-
 .speech {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -830,10 +820,6 @@ main {
   .speech {
     width: 180px;
     margin-left: -90px;
-  }
-
-  .walker-tag {
-    display: none;
   }
 
   .workshop-floor {
