@@ -9,7 +9,7 @@ function Walker({ bot, index, count, trayWidth, reduceMotion }) {
   const [walking, setWalking] = useState(false);
   const [talking, setTalking] = useState(false);
   const [jumps, setJumps] = useState(0);
-  const robotWidth = trayWidth < 520 ? 78 : 124;
+  const robotWidth = trayWidth < 440 ? 78 : 120;
   const range = Math.max(0, trayWidth - robotWidth);
   const home = (range * (index + 0.5)) / count;
   // Each robot patrols its own lane (with some overlap) so they don't bunch up.
